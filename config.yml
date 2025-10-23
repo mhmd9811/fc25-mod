@@ -6,6 +6,35 @@ media_folder: "images/uploads"
 public_folder: "/images/uploads"
 
 collections:
+  - name: "matches"
+    label: "المباريات"
+    folder: "matches"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "الفريق المضيف", name: "homeTeam", widget: "string" }
+      - { label: "الفريق الضيف", name: "awayTeam", widget: "string" }
+      - { label: "شعار الفريق المضيف", name: "homeTeamLogo", widget: "image" }
+      - { label: "شعار الفريق الضيف", name: "awayTeamLogo", widget: "image" }
+      - { label: "التاريخ", name: "date", widget: "datetime" }
+      - { label: "الوقت", name: "time", widget: "string" }
+      - { label: "الحالة", name: "status", widget: "select", options: ["upcoming", "live", "finished"] }
+      - { label: "نتيجة الفريق المضيف", name: "homeScore", widget: "number", required: false }
+      - { label: "نتيجة الفريق الضيف", name: "awayScore", widget: "number", required: false }
+  
+  - name: "users"
+    label: "المستخدمين"
+    folder: "users"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "اسم المستخدم", name: "name", widget: "string" }
+      - { label: "البريد الإلكتروني", name: "email", widget: "string" }
+      - { label: "النقاط", name: "points", widget: "number" }
+      - { label: "دقة التوقعات", name: "accuracy", widget: "number" }
+      - { label: "عدد التوقعات", name: "predictions", widget: "number" }
+      - { label: "الصورة الشخصية", name: "avatar", widget: "image", required: false }
+  
   - name: "updates"
     label: "التحديثات"
     folder: "updates"

@@ -1,10 +1,295 @@
-<!doctype html>
-<html>
-  <head>
-    <meta charset="utf-8" />
-    <title>Admin</title>
-    <script src="https://unpkg.com/netlify-cms@^2.0.0/dist/netlify-cms.js"></script>
-  </head>
-  <body>
-  </body>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق توقعات الدوري السعودي | Saudi League Predictions</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#00A651">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="توقعات الدوري السعودي">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <i class="fas fa-futbol"></i>
+                <h2>تطبيق توقعات الدوري السعودي</h2>
+            </div>
+            <div class="loading-spinner"></div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-futbol"></i>
+                <span>توقعات الدوري السعودي</span>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link active">الرئيسية</a>
+                <a href="#predictions" class="nav-link">التوقعات</a>
+                <a href="#leaderboard" class="nav-link">الترتيب</a>
+                <a href="#weekly" class="nav-link">المتنبئ الأسبوعي</a>
+            </div>
+            <div class="nav-auth">
+                <button id="login-btn" class="btn btn-outline">تسجيل الدخول</button>
+                <button id="register-btn" class="btn btn-primary">إنشاء حساب</button>
+                <div id="user-menu" class="user-menu" style="display: none;">
+                    <span id="user-name"></span>
+                    <button id="logout-btn" class="btn btn-outline">تسجيل الخروج</button>
+                </div>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        <span class="gradient-text">توقع نتائج مباريات</span>
+                        <br>الدوري السعودي للمحترفين
+                    </h1>
+                    <p class="hero-description">
+                        انضم إلى مجتمع عشاق كرة القدم وتوقع نتائج المباريات، 
+                        احصل على نقاط وارتق في جدول الترتيب، وكن المتنبئ الأسبوعي!
+                    </p>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <span class="stat-number" id="total-users">2,847</span>
+                            <span class="stat-label">مستخدم نشط</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number" id="total-predictions">15,632</span>
+                            <span class="stat-label">توقع هذا الأسبوع</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number" id="weekly-winner">محمد الأحمد</span>
+                            <span class="stat-label">المتنبئ الأسبوعي</span>
+                        </div>
+                    </div>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary btn-large" id="start-predicting">
+                            <i class="fas fa-play"></i>
+                            ابدأ التوقع الآن
+                        </button>
+                        <button class="btn btn-outline btn-large" id="view-leaderboard">
+                            <i class="fas fa-trophy"></i>
+                            عرض الترتيب
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="floating-card">
+                        <div class="match-card">
+                            <div class="teams">
+                                <div class="team">
+                                    <img src="https://via.placeholder.com/60x60/1a1a1a/fff?text=الهلال" alt="الهلال">
+                                    <span>الهلال</span>
+                                </div>
+                                <div class="vs">VS</div>
+                                <div class="team">
+                                    <img src="https://via.placeholder.com/60x60/1a1a1a/fff?text=النصر" alt="النصر">
+                                    <span>النصر</span>
+                                </div>
+                            </div>
+                            <div class="match-time">الجمعة 8:00 م</div>
+                            <div class="prediction-options">
+                                <button class="prediction-btn">1</button>
+                                <button class="prediction-btn">X</button>
+                                <button class="prediction-btn">2</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Predictions Section -->
+        <section id="predictions" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">توقعات المباريات</h2>
+                    <p class="section-subtitle">توقع نتائج مباريات هذا الأسبوع واحصل على النقاط</p>
+                </div>
+                
+                <div class="predictions-filters">
+                    <button class="filter-btn active" data-filter="all">جميع المباريات</button>
+                    <button class="filter-btn" data-filter="today">اليوم</button>
+                    <button class="filter-btn" data-filter="tomorrow">غداً</button>
+                    <button class="filter-btn" data-filter="week">هذا الأسبوع</button>
+                </div>
+
+                <div class="matches-container" id="matches-container">
+                    <!-- Matches will be dynamically loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Leaderboard Section -->
+        <section id="leaderboard" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">جدول الترتيب</h2>
+                    <p class="section-subtitle">أفضل المتنبئين في الدوري السعودي</p>
+                </div>
+
+                <div class="leaderboard-tabs">
+                    <button class="tab-btn active" data-tab="overall">الإجمالي</button>
+                    <button class="tab-btn" data-tab="weekly">الأسبوعي</button>
+                    <button class="tab-btn" data-tab="monthly">الشهري</button>
+                </div>
+
+                <div class="leaderboard-container">
+                    <div class="leaderboard-list" id="leaderboard-list">
+                        <!-- Leaderboard entries will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Weekly Predictor Section -->
+        <section id="weekly" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">المتنبئ الأسبوعي</h2>
+                    <p class="section-subtitle">احصل على نقاط إضافية وكن المتنبئ الأسبوعي</p>
+                </div>
+
+                <div class="weekly-winner-card">
+                    <div class="winner-crown">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div class="winner-info">
+                        <img src="https://via.placeholder.com/80x80/ffd700/000?text=MA" alt="المتنبئ الأسبوعي" class="winner-avatar">
+                        <div class="winner-details">
+                            <h3 id="weekly-winner-name">محمد الأحمد</h3>
+                            <p id="weekly-winner-points">1,250 نقطة</p>
+                            <div class="winner-badge">المتنبئ الأسبوعي</div>
+                        </div>
+                    </div>
+                    <div class="winner-stats">
+                        <div class="stat">
+                            <span class="stat-number">95%</span>
+                            <span class="stat-label">دقة التوقعات</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">12</span>
+                            <span class="stat-label">توقع صحيح</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="weekly-rules">
+                    <h3>قواعد المتنبئ الأسبوعي</h3>
+                    <ul>
+                        <li>احصل على 50 نقطة إضافية للفوز الأسبوعي</li>
+                        <li>يتم احتساب النقاط بناءً على دقة التوقعات</li>
+                        <li>التوقعات الصحيحة تحصل على 10 نقاط</li>
+                        <li>التوقعات الخاطئة لا تحصل على نقاط</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Authentication Modals -->
+    <div id="auth-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">تسجيل الدخول</h2>
+                <button class="close-btn" id="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="auth-form">
+                    <div class="form-group">
+                        <label for="email">البريد الإلكتروني</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">كلمة المرور</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    <div class="form-group" id="confirm-password-group" style="display: none;">
+                        <label for="confirm-password">تأكيد كلمة المرور</label>
+                        <input type="password" id="confirm-password" name="confirm-password">
+                    </div>
+                    <div class="form-group" id="username-group" style="display: none;">
+                        <label for="username">اسم المستخدم</label>
+                        <input type="text" id="username" name="username">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full" id="submit-btn">تسجيل الدخول</button>
+                </form>
+                <div class="auth-switch">
+                    <p id="switch-text">ليس لديك حساب؟</p>
+                    <button id="switch-mode" class="btn btn-link">إنشاء حساب جديد</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Prediction Modal -->
+    <div id="prediction-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>توقع نتيجة المباراة</h2>
+                <button class="close-btn" id="close-prediction-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="match-prediction">
+                    <div class="match-teams">
+                        <div class="team">
+                            <img id="home-team-img" src="" alt="">
+                            <span id="home-team-name"></span>
+                        </div>
+                        <div class="vs">VS</div>
+                        <div class="team">
+                            <img id="away-team-img" src="" alt="">
+                            <span id="away-team-name"></span>
+                        </div>
+                    </div>
+                    <div class="match-details">
+                        <p id="match-date"></p>
+                        <p id="match-time"></p>
+                    </div>
+                    <div class="prediction-options">
+                        <button class="prediction-option" data-prediction="home">
+                            <span>فوز</span>
+                            <span id="home-team-short"></span>
+                        </button>
+                        <button class="prediction-option" data-prediction="draw">
+                            <span>تعادل</span>
+                            <span>X</span>
+                        </button>
+                        <button class="prediction-option" data-prediction="away">
+                            <span>فوز</span>
+                            <span id="away-team-short"></span>
+                        </button>
+                    </div>
+                    <button class="btn btn-primary btn-full" id="submit-prediction">تأكيد التوقع</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
 </html>

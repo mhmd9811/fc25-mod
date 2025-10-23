@@ -1,0 +1,27 @@
+{
+    "name": "تطبيق توقعات الدوري السعودي",
+    "short_name": "توقعات الدوري السعودي",
+    "description": "تطبيق توقعات مباريات الدوري السعودي للمحترفين مع نظام الترتيب والتنافس",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#0A0A0A",
+    "theme_color": "#00A651",
+    "orientation": "portrait-primary",
+    "icons": [
+        {
+            "src": "https://via.placeholder.com/192x192/00A651/fff?text=SL",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "https://via.placeholder.com/512x512/00A651/fff?text=SL",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ],
+    "categories": ["sports", "entertainment", "games"],
+    "lang": "ar",
+    "dir": "rtl"
+}
